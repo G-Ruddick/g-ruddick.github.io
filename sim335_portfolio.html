@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+
+    <style>
+        body {
+            background: #0e0804;
+            color: rgb(228, 171, 84);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+
+        div {
+            text-align: left;
+            margin-bottom: -1em;
+        }
+
+        a {
+            color: #60a5fa;
+            margin: 2em;
+        }
+        
+        p {
+            color: white;
+            margin: 2em;
+        }
+
+        h2 {
+            font-size: 60px;
+            margin-top: -10px;
+            margin-bottom: 0.25em;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>SIMS 335: Portfolio</h2>
+
+    <a href="index.html">Back to Home</a>
+    <br><br><br>
+    
+</body>
+
+<div>
+    <div>
+        <h1>Healthy NPC's</h1>
+        <p>
+            This project focused on learning and mastering the SOLID single responsibility principle. The single responsibility principle states 
+            that when altering a preexisting class, the class should only have one reason to change. In practice, this is to avoid making to many 
+            changes to something causing it to gain unexpected bugs and side effects.
+        </p>
+        <p>
+            The project started with a single NPC.cs class with both the health and removing health attached to it. Then, in order to make 
+            changing how the health works, the health was seperated into a seprate interface IHealth. Because of this, new versions of how health 
+            is decreased can be added by making a new child class of IHealth while retaining the same interface. The base NPC class only had one 
+            change which was changing the health. Therefore, the single responsibility principle was upheld.
+        </p>
+        <p>
+            Because the base class is only ment to hand single responisbility, things like tracking the health bar and the death particles were 
+            also seperated into their own classes. These classes were then able to be changed and altered as needed.
+        </p>
+        <p>
+            Now, whenever the Take Damage button is pressed, the NPC health will always work regaurdless of the type attached to it and any 
+            changes to that health can be made without affecting anything else unnecesarily.
+        </p>
+        
+        <br>
+        <a href="https://github.com/G-Ruddick/M4-DV1--Healthy-NPCs" target="_blank" rel="noopener norferrer">GitHub Link</a>
+        <br>
+        <a href="https://g-ruddick.github.io/M4-DV1--Healthy-NPCs/" target="_blank" rel="noopener norferrer">Webgl Build</a>
+        <br><br><br>
+    </div>
+    
+    <div>
+        <h1>Cubathon</h1> 
+        <p>
+            Cubathon was a project that was built upon from previous semesters and was given 2 new patterns:
+            <p style="margin: 0.3em; margin-left: 4em; font-size: 14px;"> 
+                <b> Event Bus: </b> A design pattern that decouples classes as to not be tightly connected. This is done via events that trigger all 
+                subscribers of the event bus class to preform a certain action. Instead of storing all objects inside the main object or adding a 
+                reference to the main object in every trigger class, all triggere objects can recieve the command to preform an action by a single loose 
+                connection.
+            </p>
+            <p style="margin: 0.3em; margin-left: 4em; font-size: 14px;"> 
+                <b> Command Pattern: </b> This pattern tracks all player inputs and stores them in a queue along with the time they were inputted. When a 
+                trigger is called, it then replayes the queue and if the time is the same as the time the input was recorded, it plays the input and 
+                advances the queue. 
+            </p>
+        </p>
+        <p>
+            Cubathon implemented the event bus by triggering certain effects to take place such as when the player takes damage. The player input controller
+            lost its ability to move and the game background is triggered to change color. Another event is triggered when the player reaches the end of a 
+            stage where similarly the background will change to a different color and the animation to pull up the next level screen starts. 
+        </p>
+        <p>
+            The command pattern is implemented via control buttons that start and stop recording inputs. If the player then hits the replay button, the 
+            player loses control of the game as the command pattern takes over. The queue is then run down as described above and the character model is 
+            moved left and right in the exact same way they did previously. When the sequence is finished, the player regains control and can continue 
+            playing.
+        </p>
+        
+        <a href="https://github.com/G-Ruddick/Cubethon" target="_blank" rel="noopener norferrer">GitHub Link</a>
+        <br>
+        <a href="https://g-ruddick.github.io/Cubethon/" target="_blank" rel="noopener norferrer">Webgl Build</a>
+        <br><br><br>
+    </div>
+    
+    <div>
+        <h1>NPC Spawner</h1> 
+        <p>
+            This project uses the standard Factory Pattern to create game objects. 
+        </p>
+        <p>
+            Factory pattern is used to create fundamentaly similar objects all inhereting from a standard interface and instantiate them and execute 
+            their specific function. Inside the NPCSpawner.cs class, the game has an NPCFactory script object attached to it. When the player 
+            presses the desired NPC spawnnning button, the NPCSpawner tells the NPCFactory to run the SpawnNPC function with the desired enum input. 
+            This then spawns the corresponding game object without having to know what that object is. 
+        </p>
+        <p>
+            The interface only needs to know what it can spawn using an enum of choices, but doesnt actually know what its spawning or what the 
+            object does after it spawns. The factory class handles all the work behind the scenes and desyncs the classes through an interface 
+            allowing for faster future development.
+        </p>
+        
+        <a href="https://github.com/G-Ruddick/M2-DV6--NPC-Spawner" target="_blank" rel="noopener norferrer">GitHub Link</a>
+        <br>
+        <a href="https://g-ruddick.github.io/M2-DV6--NPC-Spawner/" target="_blank" rel="noopener norferrer">Webgl Build</a>
+        <br><br><br>
+    </div>
+    
+    <div>
+        <h1>Spatial Partition</h1> 
+        <p>
+            This project uses the spetial partition method of object finding. What this means is that the game is divided into a grid of cells that 
+            each check for all the gameobjects inside of them. It then is able to do distance based calications based specifically off of what is 
+            inside its cell rather than every object checking every other object; this then saves on computing time.
+        </p>
+        <p>
+            The game utalizes this by having turrets shoot at enemy objects. While the partition is active, the turrets use the grid cells to check 
+            speficially what is directly closest to it via its closest cells. After finding, the closest enemy, it then shoots a projectile at it. 
+            If the projectile does not hit its target it does not interact with the enemy. If it does hit its target it kills and deletes the enemy.
+        </p>
+        <p>
+            Because the player can spawn hundreds or even thousands of enemies, the spatial partition grid allows for only the closest enemies to be 
+            checked rather than wasting processing time on (X number of turrets * Y number of enemies).
+        </p>
+        
+        <a href="https://github.com/G-Ruddick/M2-DV5--Spatial-Partition" target="_blank" rel="noopener norferrer">GitHub Link</a>
+        <br>
+        <a href="https://g-ruddick.github.io/M2-DV5--Spatial-Partition/" target="_blank" rel="noopener norferrer">Webgl Build</a>
+        <br><br><br>
+    </div>
+    
+    <div>
+        <h1>Spawn System</h1> 
+        <p>
+            This project implemented the Abstract Factory Pattern to spawn one of 3 shapes from 3 different factories.
+        </p>
+        <p>
+            The Abstract Factory is a class that takes base factory classes tied to a common interface and spawns their assosiated objects. Each 
+            factory has its own objects it spawns each tied to their own interfaces which have their own functionality after being created. 
+            Essentially, interface objects are spawned by interface factories. 
+        </p>
+        <p>
+            Inside the ShapeSpawner.cs class, the class holds an IFactory.cs factory interface which is then called when the player presses the 
+            "Spawn" button. When this is done, the factories SpawnSphere, SpawnCube and SpawnCylinder functions are called intantiating each of the 
+            prefabs. These prefabs each inherent from ICube, Isphere and ICyllinder and run their interface function. Inside each of the subclasses
+            (BlueSphere, RedCube, etc.), the interface function has different functionality.
+        </p>
+        
+        <a href="https://github.com/G-Ruddick/M2-DV7--Spawn-System" target="_blank" rel="noopener norferrer">GitHub Link</a>
+        <br>
+        <a href="https://g-ruddick.github.io/M2-DV7--Spawn-System/" target="_blank" rel="noopener norferrer">Webgl Build</a>
+        <br><br><br>
+    </div>
+    
+    <div>
+        <h1>Mock Players and Traps</h1> 
+        <p>
+            This project utalized Unity's built in script testing services to check the valitity of code operations.
+        </p>
+        <p>
+            In the game scene there are 6 different "traps" that are spheres with their mesh set to as trigger. Attached to each script is the 
+            Trap.cs script which holds a TrapType enum. When the player enters it, it runs the HandleCharacter function from te TrapInternal class 
+            which changes either the players health, speed or both.
+        </p>
+        <p>
+            This is tested by using a testing folder with a testing script, TrapTests.cs. Inside is a test for each trap type. The needed values 
+            are passed like setting health to zero and after a function that should decrease health by 1, the health should be 0. If all tests 
+            return true, the we know that all the code logic works without having to test the gameplay manually. 
+        </p>
+        
+        <a href="https://github.com/G-Ruddick/M6-DV1--Mock-Players-and-Humble-Traps" target="_blank" rel="noopener norferrer">GitHub Link</a>
+        <br>
+        <a href="https://g-ruddick.github.io/M6-DV1--Mock-Players-and-Humble-Traps/" target="_blank" rel="noopener norferrer">Webgl Build</a>
+    </div>
+</div>
+
+
+</html>
